@@ -259,6 +259,8 @@ impl SwiftLinker {
             command
                 // Build the package (duh)
                 .arg("build")
+                // Xcode 27's default Swift Build backend also builds for the macOS host.
+                .args(["--build-system", "native"])
                 // SDK path for regular compilation (idk)
                 .args(["--sdk", sdk_path.trim()])
                 // Release/Debug configuration
